@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" type="button" aria-label="Return to hub">
+        <span class="brand-mark">G</span>
+        <span>Games</span>
+      </button>
+      <div class="top-actions">
+        <button class="quiet-button" id="restartButton" type="button">Restart</button>
+        <button class="quiet-button" id="backButton" type="button">Hub</button>
+      </div>
+    </header>
+
+    <section class="screen active" id="hubScreen">
+      <div class="hub-hero">
+        <div>
+          <p class="kicker">Three small games, one clean arcade</p>
+          <h1>Pick a game and chase the win.</h1>
+          <p class="lede">No downloads, no accounts. Keyboard and mouse controls are shown inside each game.</p>
+        </div>
+        <div class="cabinet" aria-hidden="true">
+          <div class="cabinet-screen">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="cabinet-controls">
+            <i></i>
+            <b></b>
+            <b></b>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-grid" aria-label="Game choices">
+        <button class="game-card" type="button" data-game="clicker">
+          <span class="card-art cookie-art"></span>
+          <span class="card-title">clicker game</span>
+          <span class="card-text">Click the giant biscuit, buy helpers, and reach 500 crumbs.</span>
+        </button>
+        <button class="game-card" type="button" data-game="sheep">
+          <span class="card-art sheep-card-art">
+            <span class="tiny-sheep"></span>
+          </span>
+          <span class="card-title">sheep game</span>
+          <span class="card-text">Chase sheep, swing the axe, earn wool, and buy upgrades.</span>
+        </button>
+        <button class="game-card" type="button" data-game="survival">
+          <span class="card-art survival-art"></span>
+          <span class="card-title">surival game</span>
+          <span class="card-text">Survive endless hazards, gusts, rocks, traffic, sparks, and rare heals.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen game-screen" id="clickerScreen" aria-live="polite">
+      <div class="game-header">
+        <div>
+          <p class="kicker">Clicker</p>
+          <h2>clicker game</h2>
+        </div>
+        <p class="instructions">Click the biscuit or press Space. Buy upgrades forever. Reach 500 crumbs for a milestone.</p>
+      </div>
+      <div class="clicker-layout">
+        <div class="score-panel">
+          <p class="stat-label">Crumbs</p>
+          <strong id="crumbCount">0</strong>
+          <span id="crumbRate">+0/sec</span>
+        </div>
+        <button class="big-cookie" id="cookieButton" type="button" aria-label="Make crumbs">
+          <span></span>
+        </button>
+        <div class="shop" id="shopList"></div>
+      </div>
+      <p class="status-line" id="clickerStatus">Click to begin.</p>
+    </section>
+
+    <section class="screen game-screen" id="sheepScreen" aria-live="polite">
+      <div class="game-header">
+        <div>
+          <p class="kicker">Arcade</p>
+          <h2>sheep game</h2>
+        </div>
+        <p class="instructions">Use WASD or arrow keys. Press Space or click Swing near a sheep. Keep going forever.</p>
+      </div>
+      <div class="hud">
+        <span>Kills <b id="sheepKills">0</b></span>
+        <span>Wool <b id="sheepWool">0</b></span>
+        <span>Time <b id="sheepTime">0</b></span>
+      </div>
+      <div class="sheep-controls">
+        <button class="quiet-button" id="swingButton" type="button">Swing</button>
+        <div class="shop sheep-shop" id="sheepShop"></div>
+      </div>
+      <div class="arena meadow" id="sheepArena">
+        <div class="player-hunter" id="sheepPlayer">
+          <span class="hunter-head"></span>
+          <span class="hunter-body"></span>
+          <span class="hunter-axe"></span>
+        </div>
+        <div class="kill-splash" id="killSplash" aria-hidden="true">
+          <img src="assets/sheep-kill.png" alt="">
+        </div>
+      </div>
+      <p class="status-line" id="sheepStatus">Get close to a sheep and swing.</p>
+    </section>
+
+    <section class="screen game-screen" id="survivalScreen" aria-live="polite">
+      <div class="game-header">
+        <div>
+          <p class="kicker">Surival</p>
+          <h2>surival game</h2>
+        </div>
+        <p class="instructions">Use WASD or arrow keys. Survive as long as you can. Random events keep changing.</p>
+      </div>
+      <div class="hud">
+        <span>Health <b id="survivalHealth">5</b></span>
+        <span>Time <b id="survivalTime">0.0</b>s</span>
+        <span>Event <b id="survivalEvent">Calm</b></span>
+      </div>
+      <div class="arena survival" id="survivalArena">
+        <div class="survivor" id="survivor"></div>
+      </div>
+      <p class="status-line" id="survivalStatus">Stay moving and watch the floor.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
